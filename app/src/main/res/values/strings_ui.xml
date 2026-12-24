@@ -98,6 +98,7 @@
     <string name="settings_section_partner">Partner</string>
     <string name="settings_section_backup">Backup</string>
     <string name="settings_section_diagnostics">Diagnostics</string>
+    <string name="settings_section_about">About</string>
     <string name="settings_snooze">Snooze length</string>
     <string name="settings_snooze_minutes">%1$d min</string>
     <string name="settings_ringtone">Default sound</string>
@@ -115,6 +116,7 @@
     <string name="settings_cancel">Cancel</string>
     <string name="settings_health">Health check</string>
     <string name="settings_health_summary">Check that alarms can ring and sync reliably.</string>
+    <string name="settings_privacy">Privacy policy</string>
     <string name="settings_back">Back</string>
     <string name="settings_error_ringtone">Couldn\'t use that sound file.</string>
     <string name="settings_error_wallpaper">Couldn\'t use that image.</string>
