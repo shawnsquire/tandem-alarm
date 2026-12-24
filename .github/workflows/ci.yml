@@ -63,7 +63,7 @@ jobs:
           cache-dependency-path: firebase/functions/package-lock.json
 
       - name: Install firebase-tools
-        run: npm install -g firebase-tools
+        run: npm install -g firebase-tools@15
 
       - name: Install dependencies
         working-directory: firebase/functions
