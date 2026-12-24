@@ -10,11 +10,11 @@ Done:
 - Play signs with our own key (SHA-256 `B0:F3:99:37…4D:AA:66`), and that key is registered for Android developer verification.
 - The account is declared a non-trader.
 - The Data safety form was corrected and sent for review on 24 December 2026. It had left out Personal info: Name and said users can't request deletion. It now matches the [answers below](#data-safety), with `https://tandem.kautiontape.com/privacy/#deleting-your-data` as the deletion link.
+- Automatic uploads are set up (step 7). The `play-upload` service account has no Cloud roles and can only release Tandem Alarm to testing tracks. Its key was tested against Play on 24 December 2026, and the track id is `alpha`, so `PLAY_TRACK` isn't needed. **Every `v*` tag now goes straight to the testers.** The first real upload will be the next tag.
 - The Firestore and Storage rules match this repo, and the functions were last deployed on 24 December 2026.
 
 To do:
 
-- [ ] **Add `PLAY_SERVICE_ACCOUNT_JSON`** (step 7). The Google Play Android Developer API is still off in the `tandem-alarm` project and there is no upload service account yet. Until the secret is set, a tag publishes to GitHub only and the bundle goes to Play by hand. Once it is set, every `v*` tag goes straight to the testers.
 - [ ] **Release the in-app privacy policy link** (Settings, About). Play requires one inside the app, and v0.5.1 has none.
 
 Play has not asked for a foreground service declaration, so the video in [Permission declarations](#permission-declarations) isn't needed unless it does.
