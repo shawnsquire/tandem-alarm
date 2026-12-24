@@ -1,6 +1,7 @@
 package me.shawnsquire.tandem.ui.settings
 
 import android.text.format.DateFormat
+import android.util.Log
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
@@ -50,6 +51,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
@@ -71,6 +73,9 @@ import me.shawnsquire.tandem.ui.settingsViewModelFactory
 import me.shawnsquire.tandem.ui.theme.TandemTheme
 import java.time.LocalDate
 
+private const val TAG = "SettingsScreen"
+private const val PRIVACY_POLICY_URL = "https://tandem.kautiontape.com/privacy/"
+
 @Composable
 fun SettingsRoute(
     onOpenHealth: () -> Unit,
@@ -79,6 +84,7 @@ fun SettingsRoute(
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     val context = LocalContext.current
+    val uriHandler = LocalUriHandler.current
 
     val systemPicker = rememberLauncherForActivityResult(PickSystemRingtone()) { uri ->
         if (uri != null) viewModel.onSystemRingtonePicked(uri)
@@ -119,6 +125,14 @@ fun SettingsRoute(
         onImport = { importLauncher.launch(arrayOf("application/zip", "application/octet-stream")) },
         onConfirmImport = viewModel::confirmImport,
         onCancelImport = viewModel::cancelImport,
+        onOpenPrivacyPolicy = {
+            // openUri throws when no installed app can open a web page.
+            try {
+                uriHandler.openUri(PRIVACY_POLICY_URL)
+            } catch (e: IllegalArgumentException) {
+                Log.w(TAG, "no app to open the privacy policy", e)
+            }
+        },
         modifier = modifier,
     )
 }
@@ -146,6 +160,7 @@ fun SettingsScreen(
     onImport: () -> Unit = {},
     onConfirmImport: () -> Unit = {},
     onCancelImport: () -> Unit = {},
+    onOpenPrivacyPolicy: () -> Unit = {},
 ) {
     val snackbarHostState = remember { SnackbarHostState() }
     var showRingPreview by rememberSaveable { mutableStateOf(false) }
@@ -351,6 +366,16 @@ fun SettingsScreen(
                 supportingContent = { Text(stringResource(R.string.settings_health_summary)) },
                 trailingContent = { Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null) },
                 modifier = Modifier.clickable(onClick = onOpenHealth),
+            )
+
+            HorizontalDivider(Modifier.padding(vertical = 8.dp))
+            SectionHeader(R.string.settings_section_about)
+            // Google Play requires a privacy policy link inside the app as well as on the listing.
+            ListItem(
+                headlineContent = { Text(stringResource(R.string.settings_privacy)) },
+                // The address stays readable on a phone with no browser.
+                supportingContent = { Text(PRIVACY_POLICY_URL.removePrefix("https://").removeSuffix("/")) },
+                modifier = Modifier.clickable(onClick = onOpenPrivacyPolicy),
             )
         }
     }
