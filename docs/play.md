@@ -2,6 +2,23 @@
 
 Tandem Alarm moves to Play as a new app, `com.kautiontape.tandem`. The old sideloaded app was `me.shawnsquire.tandem`. Android treats them as two different apps, so phones don't update from one to the other. Each phone moves over once (step 8).
 
+## Where it stands (read from the consoles on 24 December 2026)
+
+Done:
+
+- v0.5.1 (version code 7) is live on the Closed testing - Alpha track, so steps 1 to 6 are finished. App content has nothing outstanding and Policy status shows no issues.
+- Play signs with our own key (SHA-256 `B0:F3:99:37…4D:AA:66`), and that key is registered for Android developer verification.
+- The account is declared a non-trader.
+- The Data safety form was corrected and sent for review on 24 December 2026. It had left out Personal info: Name and said users can't request deletion. It now matches the [answers below](#data-safety), with `https://tandem.kautiontape.com/privacy/#deleting-your-data` as the deletion link.
+- The Firestore and Storage rules match this repo, and the functions were last deployed on 24 December 2026.
+
+To do:
+
+- [ ] **Add `PLAY_SERVICE_ACCOUNT_JSON`** (step 7). The Google Play Android Developer API is still off in the `tandem-alarm` project and there is no upload service account yet. Until the secret is set, a tag publishes to GitHub only and the bundle goes to Play by hand. Once it is set, every `v*` tag goes straight to the testers.
+- [ ] **Release the in-app privacy policy link** (Settings, About). Play requires one inside the app, and v0.5.1 has none.
+
+Play has not asked for a foreground service declaration, so the video in [Permission declarations](#permission-declarations) isn't needed unless it does.
+
 ## The release gate
 
 From v0.5.0 on, a tag builds `com.kautiontape.tandem`, not the old app.
