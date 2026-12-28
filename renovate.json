@@ -2,5 +2,15 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
     "github>Kautiontape/renovate-config"
+  ],
+  "packageRules": [
+    {
+      "description": "Maven Central rate-limits Mend's servers, and one failed lookup holds back every grouped update, so look versions up on Google's Maven site and its mirror of Central. Builds are not affected. Remove once Mend's own proxy is live (planned for 2027-01-19, renovatebot/renovate discussion 48599)",
+      "matchDatasources": ["maven"],
+      "registryUrls": [
+        "https://dl.google.com/android/maven2/",
+        "https://maven-central.storage-download.googleapis.com/maven2/"
+      ]
+    }
   ]
 }
