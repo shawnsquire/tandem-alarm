@@ -45,6 +45,31 @@ jobs:
             **/build/test-results/
           if-no-files-found: ignore
 
+  # The shrunk release build, as release.yml makes it but unsigned, so a library that only breaks
+  # under R8 shows up here and not on a v* tag.
+  release-build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-java@b843ebf9b913146b38da2eaa7aeddf76074ae1ad # v6.1.0
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
+        with:
+          cache-provider: basic
+
+      - name: Install Android SDK platform and build-tools
+        run: |
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-37.0" "build-tools;37.0.0"
+
+      - name: Release APK and AAB (unsigned)
+        run: ./gradlew assembleRelease bundleRelease
+
   firebase:
     runs-on: ubuntu-latest
     timeout-minutes: 20
